@@ -200,8 +200,11 @@
 
   /* כפתור עצירת אנימציות (נשמר לביקור הבא) */
   var toggle = document.querySelector('.motion-toggle');
+  var pauseHooks = [];
+  var toggleJourney = function (fn) { pauseHooks.push(fn); fn(paused); };
   var setPaused = function (value) {
     paused = value;
+    pauseHooks.forEach(function (fn) { fn(value); });
     document.documentElement.classList.toggle('no-motion', value);
     toggle.setAttribute('aria-pressed', String(value));
     toggle.textContent = value ? 'הפעלת אנימציות' : 'עצירת אנימציות';
@@ -209,6 +212,96 @@
   };
   toggle.addEventListener('click', function () { setPaused(!paused); });
   try { if (localStorage.getItem('motion') === 'off') setPaused(true); } catch (e) { /* ממשיכים כרגיל */ }
+
+
+  /* ── מסע הגלילה: זרע אפור שצומח לעץ צבעוני לאורך כל העמוד ──
+     80 פריימים מסרטון שנוצר ב-Higgsfield, ארוזים בקובץ zip אחד (ללא דחיסה).
+     בגלילה מציירים את הפריים המתאים על קנבס קבוע ברקע, עם מעבר רך בין פריימים. */
+  var JOURNEY_SRC = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3LTNv4xvOSgQ2E3U6UkW5YXIYzz/0eeeddc4-449c-48a8-83b6-37bd6a89e33d.zip';
+  var journey = document.querySelector('.journey');
+  if (journey && window.fetch && window.Blob && window.URL) {
+    document.documentElement.classList.add('has-journey');
+    var jc = journey.querySelector('canvas');
+    var jx = jc.getContext('2d');
+    var imgs = [];
+    var target = 0, shown = -1, jPaused = false;
+
+    var size = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      jc.width = Math.round(window.innerWidth * dpr);
+      jc.height = Math.round(window.innerHeight * dpr);
+      shown = -1;
+    };
+    var cover = function (img, alpha) {
+      var cw = jc.width, ch = jc.height, s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      var w = img.naturalWidth * s, h = img.naturalHeight * s;
+      jx.globalAlpha = alpha;
+      /* במסך צר (נייד) מעגנים לתחתית כדי שהגבעה והעץ יישארו בתמונה */
+      jx.drawImage(img, (cw - w) / 2, ch > cw ? ch - h : (ch - h) / 2, w, h);
+    };
+    var ok = function (i) { return imgs[i] && imgs[i].complete && imgs[i].naturalWidth; };
+    var draw = function () {
+      if (!imgs.length || Math.abs(target - shown) < 0.002) return;
+      var a = Math.floor(target), frac = target - a;
+      if (!ok(a)) return;
+      cover(imgs[a], 1);
+      if (frac > 0.01 && ok(a + 1)) cover(imgs[a + 1], frac);
+      jx.globalAlpha = 1;
+      shown = target;
+      journey.classList.add('is-ready');
+    };
+    var progress = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      return max > 0 ? clamp(window.scrollY / max) : 0;
+    };
+    var tick = function () {
+      if (imgs.length && !reduce && !jPaused) {
+        var last = imgs.length - 1, goal = progress() * last;
+        /* מעט אינרציה כדי שהצמיחה תרגיש רכה */
+        target += (goal - target) * 0.16;
+        if (Math.abs(goal - target) < 0.01) target = goal;
+        /* ככל שהעולם נצבע, השכבה הלבנה מעל הציור מתבהרת */
+        journey.style.setProperty('--veil', (0.6 - 0.2 * (target / last)).toFixed(3));
+      }
+      draw();
+      window.requestAnimationFrame(tick);
+    };
+    /* פירוק zip לא דחוס: עוברים על כותרות הקבצים ושולפים כל תמונה */
+    var unzip = function (buf) {
+      var v = new DataView(buf), out = [], o = 0;
+      while (o + 30 <= buf.byteLength && v.getUint32(o, true) === 0x04034b50) {
+        var n = v.getUint16(o + 26, true), e = v.getUint16(o + 28, true), len = v.getUint32(o + 18, true);
+        var at = o + 30 + n + e;
+        out.push(new Blob([buf.slice(at, at + len)], { type: 'image/webp' }));
+        o = at + len;
+      }
+      return out;
+    };
+    var start = function () {
+      fetch(JOURNEY_SRC).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.arrayBuffer();
+      }).then(function (buf) {
+        imgs = unzip(buf).map(function (blob) {
+          var im = new Image();
+          im.decoding = 'async';
+          im.onload = function () { shown = -1; };
+          im.src = URL.createObjectURL(blob);
+          return im;
+        });
+        /* במצב "הפחתת תנועה" מציגים רק את העץ הצבעוני, בלי תזוזה */
+        target = reduce ? imgs.length - 1 : progress() * (imgs.length - 1);
+      }).catch(function () {
+        /* אם הטעינה נכשלה - האתר חוזר לרקעים הרגילים */
+        document.documentElement.classList.remove('has-journey');
+      });
+    };
+    size();
+    window.addEventListener('resize', size);
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+    tick();
+    toggleJourney(function (v) { jPaused = v; });
+  }
 
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();

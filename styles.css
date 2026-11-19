@@ -43,8 +43,9 @@ body {
   font-size: 1.125rem;
   line-height: 1.65;
   color: var(--ink);
-  background: var(--white);
+  background: transparent;
 }
+html { background: var(--white); }
 img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3, p { margin: 0; }
 a { color: inherit; }
@@ -371,6 +372,19 @@ h1 { position: relative; z-index: 0; }
   .contact__grid { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
   .form { padding: 36px; }
 }
+
+/* ── מסע הגלילה: זרע אפור שצומח לעץ צבעוני ברקע של כל העמוד ── */
+.journey { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; background: #e9ecee; }
+.journey canvas { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
+.journey.is-ready canvas { opacity: 1; }
+.journey::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, var(--veil, .55)); }
+.has-journey .hero { background: linear-gradient(180deg, rgba(233, 240, 231, .55) 0%, rgba(255, 255, 255, 0) 100%); }
+.has-journey .hero .blob { opacity: .3; }
+.has-journey .section { background: rgba(255, 255, 255, .5); }
+.has-journey .section--sand { background: rgba(247, 243, 237, .82); }
+.has-journey .section--sage { background: rgba(233, 240, 231, .82); }
+.has-journey .freebie { background: rgba(31, 95, 84, .93); }
+.has-journey #reels, .has-journey #contact { background: rgba(255, 255, 255, .28); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
