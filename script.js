@@ -114,13 +114,30 @@
       'שם: ' + String(data.get('name')).trim(),
       'טלפון: ' + String(data.get('phone')).trim(),
       'גיל הילד/ה: ' + String(data.get('age')).trim()
-    ].join('\n');
+    ];
+    var topic = String(data.get('topic') || '').trim();
+    if (topic) text.push('מה מעסיק אותנו: ' + topic);
+    text = text.join('\n');
     var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
     var win = window.open(url, '_blank');
     if (!win) window.location.href = url;
     note.dataset.state = 'done';
     note.textContent = 'וואטסאפ נפתח עם ההודעה מוכנה - נשאר רק ללחוץ "שלח".';
   });
+
+  /* כפתור וואטסאפ קבוע בתחתית המסך במובייל: מופיע אחרי שעוברים את פתיחת העמוד,
+     ונעלם כשטופס יצירת הקשר כבר על המסך */
+  var stickyCta = document.querySelector('.sticky-cta');
+  if (stickyCta && 'IntersectionObserver' in window) {
+    var heroIn = true, contactIn = false;
+    var syncSticky = function () { stickyCta.classList.toggle('is-visible', !heroIn && !contactIn); };
+    var watch = function (id, set) {
+      var el = document.getElementById(id);
+      if (el) new IntersectionObserver(function (entries) { set(entries[0].isIntersecting); syncSticky(); }).observe(el);
+    };
+    watch('top', function (v) { heroIn = v; });
+    watch('contact', function (v) { contactIn = v; });
+  }
 
   /* ── תנועה בגלילה (כבויה כשבמכשיר מוגדרת "הפחתת תנועה") ── */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -219,7 +236,8 @@
      בגלילה מציירים את הפריים המתאים על קנבס קבוע ברקע, עם מעבר רך בין פריימים. */
   var JOURNEY_SRC = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3LTNv4xvOSgQ2E3U6UkW5YXIYzz/0eeeddc4-449c-48a8-83b6-37bd6a89e33d.zip';
   var journey = document.querySelector('.journey');
-  if (journey && window.fetch && window.Blob && window.URL) {
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (journey && !saveData && window.fetch && window.Blob && window.URL) {
     document.documentElement.classList.add('has-journey');
     var jc = journey.querySelector('canvas');
     var jx = jc.getContext('2d');
