@@ -463,3 +463,4 @@ h1 { position: relative; z-index: 0; }
 }
 .nav a { white-space: nowrap; }
 @media (min-width: 900px) and (max-width: 1099px) { .nav { gap: 16px; font-size: 1rem; } }
+.bubble__who { font-weight: 700; color: var(--teal); }
