@@ -8,11 +8,12 @@
 <meta name="description" content="דף עבודה חינמי להורה ולילד מאת שיר גלילי, מאמנת רגשית לילדים ובני נוער: לגלות יחד שיש יותר מדרך אחת להסתכל על מה שקרה.">
 <link rel="canonical" href="https://shirgalili.vercel.app/gift.html">
 <meta name="theme-color" content="#1f5f54">
+<meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
 <style>
 @font-face { font-family: "Assistant"; src: url("fonts/assistant-hebrew-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+FB1D-FB4F; }
 @font-face { font-family: "Assistant"; src: url("fonts/assistant-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
-:root { --teal-900: #17493f; --teal: #1f5f54; --sage: #9eb89a; --sage-100: #e9f0e7; --sky: #a9d5e0; --peach: #f2cfa2; --sand: #f7f3ed; --ink: #22312d; --muted: #55645f; --line: #d9e1dc; }
+:root { color-scheme: light; --teal-900: #17493f; --teal: #1f5f54; --sage: #9eb89a; --sage-100: #e9f0e7; --sky: #a9d5e0; --peach: #f2cfa2; --sand: #f7f3ed; --ink: #22312d; --muted: #55645f; --line: #d9e1dc; }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font-family: "Assistant", system-ui, sans-serif; color: var(--ink); background: var(--sand); line-height: 1.6; font-size: 17px; }
 a { color: var(--teal); }
@@ -36,18 +37,18 @@ ul.how li { margin-bottom: 4px; }
 .box h3 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 10px; }
 .box h3 .dot { width: 18px; height: 18px; border-radius: 50%; flex: 0 0 18px; }
 .box p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
-.lines { height: 72px; background: repeating-linear-gradient(to bottom, transparent 0 34px, var(--line) 34px 36px); }
+.lines { padding-bottom: 6px; }
+.lines i { display: block; height: 34px; border-bottom: 2px solid var(--line); }
 .tips li { margin-bottom: 6px; }
 .end { margin-top: 26px; padding-top: 16px; border-top: 2px solid var(--sage-100); font-size: 15px; color: var(--muted); }
 .end strong { color: var(--ink); }
-.draft { max-width: 820px; margin: 0 auto 12px; padding: 10px 16px; border-radius: 12px; background: #fff4dd; border: 1px dashed #d9a441; font-size: 15px; }
 @media (max-width: 560px) { .sheet { padding: 24px 18px; border-radius: 0; } h1 { font-size: 25px; } .head svg { flex-basis: 60px; width: 60px; } }
 @media print {
   @page { size: A4; margin: 12mm; }
   body { background: #fff; font-size: 13.5px; }
-  .bar, .draft { display: none; }
+  .bar { display: none; }
   .sheet { box-shadow: none; padding: 0; max-width: none; margin: 0; }
-  .lines { height: 56px; }
+  .lines i { height: 28px; border-bottom-color: #b5c2bc; }
   a { color: inherit; text-decoration: none; }
 }
 </style>
@@ -87,32 +88,32 @@ ul.how li { margin-bottom: 4px; }
   <div class="box">
     <h3>מה קרה?</h3>
     <p>מספרים במילים פשוטות, כמו סיפור קצר.</p>
-    <div class="lines"></div>
+    <div class="lines"><i></i><i></i></div>
   </div>
   <div class="box">
     <h3>מה הרגשתי?</h3>
     <p>אפשר לבחור מילה אחת או כמה, ולצבוע אותה בצבע שמתאים לה.</p>
     <ul class="feelings"><li>כעס</li><li>עצב</li><li>פחד</li><li>עלבון</li><li>אכזבה</li><li>בלבול</li><li>קנאה</li><li>משהו אחר</li></ul>
-    <div class="lines" style="height:40px"></div>
+    <div class="lines"><i></i></div>
   </div>
   <div class="box">
     <h3><span class="dot" style="background:var(--sky)"></span>הצבע הראשון: איך אני ראיתי את זה</h3>
     <p>מה חשבתי ברגע שזה קרה?</p>
-    <div class="lines"></div>
+    <div class="lines"><i></i><i></i></div>
   </div>
   <div class="box">
     <h3><span class="dot" style="background:var(--peach)"></span>הצבע השני: איך אולי האחר ראה את זה</h3>
     <p>מה הוא או היא אולי חשבו או הרגישו?</p>
-    <div class="lines"></div>
+    <div class="lines"><i></i><i></i></div>
   </div>
   <div class="box">
     <h3><span class="dot" style="background:var(--sage)"></span>הצבע השלישי: מה עוד יכול להיות נכון?</h3>
     <p>עוד הסבר אחד לפחות, גם אם הוא נשמע קצת מוזר.</p>
-    <div class="lines"></div>
+    <div class="lines"><i></i><i></i></div>
   </div>
   <div class="box">
     <h3>מה אני יכול או יכולה לעשות עכשיו, או בפעם הבאה?</h3>
-    <div class="lines"></div>
+    <div class="lines"><i></i><i></i></div>
   </div>
 
   <h2>כמה מילים להורים</h2>
