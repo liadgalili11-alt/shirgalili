@@ -224,15 +224,6 @@ h1 { position: relative; z-index: 0; }
 .reels__btn--next { inset-inline-end: -20px; }
 .reels__more { margin-block-start: 8px; }
 
-/* ── Freebie ── */
-.freebie { background: var(--teal); color: #fff; }
-.freebie__grid { display: grid; gap: 28px; align-items: center; }
-.freebie h2 { color: #fff; }
-.freebie p { color: #e4efe9; }
-.freebie__text > * + * { margin-block-start: 16px; }
-.freebie .badge { background: var(--sage); border-color: transparent; color: var(--teal-900); }
-.freebie__art { width: min(260px, 70%); margin-inline: auto; }
-
 /* ── Clinic ── */
 .clinic__grid { display: grid; gap: 32px; align-items: center; }
 .clinic__photo { width: 100%; max-width: 440px; margin-inline: auto; }
@@ -309,10 +300,6 @@ h1 { position: relative; z-index: 0; }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 .js .section-head .wave path { stroke-dasharray: 130; stroke-dashoffset: 130; transition: stroke-dashoffset 1.1s ease .25s; }
 .js .section-head.is-in .wave path { stroke-dashoffset: 0; }
-.freebie__art circle { transition: transform .15s linear; }
-.freebie__art circle:nth-child(1) { transform: translate(calc((1 - var(--p, 1)) * 36px), calc((1 - var(--p, 1)) * 18px)); }
-.freebie__art circle:nth-child(2) { transform: translate(calc((1 - var(--p, 1)) * -36px), calc((1 - var(--p, 1)) * 18px)); }
-.freebie__art circle:nth-child(3) { transform: translate(0, calc((1 - var(--p, 1)) * -32px)); }
 
 /* ── אלמנטים צפים ── */
 .hero, .has-float { position: relative; overflow: hidden; isolation: isolate; }
@@ -345,13 +332,12 @@ h1 { position: relative; z-index: 0; }
 @keyframes flow { from { transform: translateX(0); } to { transform: translateX(-600px); } }
 .hero__tag { animation: bob 5s ease-in-out infinite alternate; }
 @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-10px); } }
-.freebie__art { animation: bob 6s ease-in-out infinite alternate; }
 .motion-toggle {
   font: inherit; font-weight: 700; color: #fff; background: none; cursor: pointer;
   border: 1px solid rgba(255, 255, 255, .5); border-radius: 999px; min-height: 44px; padding: 6px 16px;
 }
 .motion-toggle:hover { background: rgba(255, 255, 255, .12); }
-.no-motion .blob, .no-motion .leafy, .no-motion .waves path, .no-motion .hero__tag, .no-motion .freebie__art { animation: none; }
+.no-motion .blob, .no-motion .leafy, .no-motion .waves path, .no-motion .hero__tag { animation: none; }
 .no-motion .float__item { transform: none; }
 
 /* ── Desktop ── */
@@ -367,7 +353,6 @@ h1 { position: relative; z-index: 0; }
   .logo img { height: 64px; }
   .hero { padding-block: 72px 128px; }
   .hero__grid { grid-template-columns: 1.1fr .9fr; gap: 64px; }
-  .freebie__grid { grid-template-columns: 1.4fr .6fr; gap: 56px; }
   .clinic__grid { grid-template-columns: 1fr 1fr; gap: 64px; }
   .contact__grid { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
   .form { padding: 36px; }
@@ -383,7 +368,6 @@ h1 { position: relative; z-index: 0; }
 .has-journey .section { background: rgba(255, 255, 255, .5); }
 .has-journey .section--sand { background: rgba(247, 243, 237, .82); }
 .has-journey .section--sage { background: rgba(233, 240, 231, .82); }
-.has-journey .freebie { background: rgba(31, 95, 84, .93); }
 .has-journey #reels, .has-journey #contact { background: rgba(255, 255, 255, .28); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -391,7 +375,6 @@ h1 { position: relative; z-index: 0; }
   .js [data-reveal] { opacity: 1; transform: none; }
   .js .section-head .wave path { stroke-dashoffset: 0; }
   .frame img { transform: none; }
-  .freebie__art circle { transform: none !important; }
   .quote .w { color: var(--teal-900); }
   .progress { display: none; }
   .float__item { transform: none; }
