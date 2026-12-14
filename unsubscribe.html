@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<script>if(/github\.io$/.test(location.hostname)){location.replace('https://shirgalili.vercel.app'+(location.pathname.replace(/^\/shirgalili/,'')||'/')+location.search+location.hash)}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הסרה מרשימת התפוצה | שיר גלילי - מאמנת רגשית</title>
+<meta name="description" content="הסרה מרשימת התפוצה של שיר גלילי, מאמנת רגשית לילדים ובני נוער.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://shirgalili.vercel.app/unsubscribe.html">
+<meta name="theme-color" content="#1f5f54">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/assistant-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="header is-scrolled">
+  <div class="wrap header__in">
+    <a class="logo" href="index.html" aria-label="שיר גלילי - לעמוד הבית">
+      <img src="img/logo.webp" width="520" height="297" alt="שיר - מאמנת רגשית לילדים ובני נוער">
+    </a>
+    <a class="btn btn--ghost btn--sm" href="index.html">חזרה לאתר</a>
+  </div>
+</header>
+<main id="main" class="doc">
+  <div class="wrap">
+    <h1>הסרה מרשימת התפוצה</h1>
+    <p>כותבים את כתובת המייל שנרשמה, ולא אשלח אליה יותר עדכונים או הודעות פרסומיות.</p>
+    <form class="form" id="unsub-form" novalidate>
+      <div class="field">
+        <label for="u-email">מייל</label>
+        <input id="u-email" name="email" type="email" autocomplete="email" dir="ltr" maxlength="254" required>
+      </div>
+      <button class="btn btn--primary btn--block" type="submit"><span>הסרה מהרשימה</span></button>
+      <p class="form__note" id="u-note" role="status" aria-live="polite"></p>
+    </form>
+    <p>אפשר גם לבקש הסרה במייל ל-<a href="mailto:shirgalili22@gmail.com"><bdi>shirgalili22@gmail.com</bdi></a> או בוואטסאפ ל-<a href="https://wa.me/972544572696" target="_blank" rel="noopener"><bdi>054-4572696</bdi></a>.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var form = document.getElementById('unsub-form');
+  var email = form.elements.email;
+  var note = document.getElementById('u-note');
+  var btn = form.querySelector('button');
+  var q = new URLSearchParams(location.search).get('email');
+  if (q) email.value = q;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    email.removeAttribute('aria-invalid');
+    if (!email.value.trim() || !email.validity.valid) {
+      note.dataset.state = 'error'; note.textContent = 'נא לכתוב כתובת מייל תקינה.';
+      email.setAttribute('aria-invalid', 'true'); email.focus(); return;
+    }
+    btn.disabled = true; note.dataset.state = ''; note.textContent = 'שולחת...';
+    fetch('/api/unsubscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.value }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return r.ok && d.ok; }); })
+      .then(function (ok) {
+        note.dataset.state = ok ? 'done' : 'error';
+        note.textContent = ok ? 'הכתובת הוסרה מרשימת התפוצה.' : 'משהו לא עבד. אפשר לנסות שוב או לכתוב לי במייל.';
+      })
+      .catch(function () { note.dataset.state = 'error'; note.textContent = 'אין חיבור כרגע. אפשר לנסות שוב בעוד רגע.'; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__note">אימון רגשי אינו טיפול פסיכולוגי, פסיכיאטרי או רפואי, ואינו מהווה תחליף להם.</p>
+    <nav class="footer__links" aria-label="קישורים משפטיים">
+      <a href="accessibility.html">הצהרת נגישות</a>
+      <a href="privacy.html">מדיניות פרטיות</a>
+    </nav>
+    <p>© 2026 שיר גלילי - מאמנת רגשית לילדים ובני נוער | כל הזכויות שמורות</p>
+  </div>
+</footer>
+</body>
+</html>

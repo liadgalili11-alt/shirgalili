@@ -125,6 +125,50 @@
     note.textContent = 'וואטסאפ נפתח עם ההודעה מוכנה - נשאר רק ללחוץ "שלח".';
   });
 
+  /* רשימת תפוצה - שומר את הנרשמים דרך /api/subscribe יחד עם נוסח ההסכמה */
+  var nlForm = document.getElementById('nl-form');
+  if (nlForm) {
+    var nlNote = document.getElementById('nl-note');
+    var nlBtn = nlForm.querySelector('button[type="submit"]');
+    var nlFail = function (msg, el) {
+      nlNote.dataset.state = 'error';
+      nlNote.textContent = msg;
+      if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); }
+    };
+    nlForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = nlForm.elements.name, email = nlForm.elements.email, consent = nlForm.elements.consent;
+      [name, email, consent].forEach(function (el) { el.removeAttribute('aria-invalid'); });
+      if (!name.value.trim()) return nlFail('נא לכתוב שם.', name);
+      if (!email.validity.valid || !email.value.trim()) return nlFail('נא לכתוב כתובת מייל תקינה.', email);
+      if (!consent.checked) return nlFail('כדי להצטרף צריך לסמן את תיבת ההסכמה.', consent);
+      nlBtn.disabled = true;
+      nlNote.dataset.state = '';
+      nlNote.textContent = 'שולחת...';
+      fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.value, email: email.value, consent: true,
+          consentVersion: 'v1-2026-12-14',
+          source: 'טופס רשימת תפוצה, עמוד הבית',
+          website: nlForm.elements.website.value
+        })
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok && d.ok, d: d }; }); })
+        .then(function (res) {
+          if (res.ok) {
+            nlNote.dataset.state = 'done';
+            nlNote.textContent = res.d.already ? 'את/ה כבר ברשימה. תודה!' : 'תודה! נרשמת לרשימת התפוצה.';
+            nlForm.reset();
+          } else {
+            nlFail('משהו לא עבד. אפשר לנסות שוב או לכתוב לי בוואטסאפ.');
+          }
+        })
+        .catch(function () { nlFail('אין חיבור כרגע. אפשר לנסות שוב בעוד רגע.'); })
+        .then(function () { nlBtn.disabled = false; });
+    });
+  }
+
   /* כפתור וואטסאפ קבוע בתחתית המסך במובייל: מופיע אחרי שעוברים את פתיחת העמוד,
      ונעלם כשטופס יצירת הקשר כבר על המסך */
   var stickyCta = document.querySelector('.sticky-cta');
