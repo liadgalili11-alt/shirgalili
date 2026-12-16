@@ -141,7 +141,7 @@
       [name, email, consent].forEach(function (el) { el.removeAttribute('aria-invalid'); });
       if (!name.value.trim()) return nlFail('נא לכתוב שם.', name);
       if (!email.validity.valid || !email.value.trim()) return nlFail('נא לכתוב כתובת מייל תקינה.', email);
-      if (!consent.checked) return nlFail('כדי להצטרף צריך לסמן את תיבת ההסכמה.', consent);
+      if (!consent.checked) return nlFail('כדי לקבל את החוברת צריך לסמן את תיבת ההסכמה.', consent);
       nlBtn.disabled = true;
       nlNote.dataset.state = '';
       nlNote.textContent = 'שולחת...';
@@ -151,15 +151,16 @@
         body: JSON.stringify({
           name: name.value, email: email.value, consent: true,
           consentVersion: 'v1-2026-12-14',
-          source: 'טופס רשימת תפוצה, עמוד הבית',
+          source: 'ערכת SOS, עמוד הבית',
           website: nlForm.elements.website.value
         })
       }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok && d.ok, d: d }; }); })
         .then(function (res) {
           if (res.ok) {
             nlNote.dataset.state = 'done';
-            nlNote.textContent = res.d.already ? 'את/ה כבר ברשימה. תודה!' : 'תודה! נרשמת לרשימת התפוצה.';
-            nlForm.reset();
+            nlNote.textContent = res.d.already ? 'את/ה כבר ברשימה, הנה החוברת:' : 'תודה! נרשמת לרשימת התפוצה. הנה החוברת:';
+            var nlDl = document.getElementById('nl-dl');
+            if (nlDl) { nlDl.classList.add('is-on'); document.getElementById('nl-dl-link').focus(); }
           } else {
             nlFail('משהו לא עבד. אפשר לנסות שוב או לכתוב לי בוואטסאפ.');
           }
