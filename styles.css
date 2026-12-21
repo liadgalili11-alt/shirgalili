@@ -458,7 +458,7 @@ h1 { position: relative; z-index: 0; }
 @media (max-width: 899px) { body { padding-block-end: 76px; } }
 @media (min-width: 900px) {
   .sticky-cta { display: none; }
-  .steps { grid-template-columns: repeat(3, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
   .steps li { flex-direction: column; }
 }
 .nav a { white-space: nowrap; }
